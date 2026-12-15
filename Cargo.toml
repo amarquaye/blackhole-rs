@@ -1,0 +1,35 @@
+[package]
+name = "blackhole-rs"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.100.1"
+description = "Watches directories and permanently deletes anything that falls in."
+authors = ["Jesse Amarquaye <amarquaye.com>"]
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/amarquaye/blackhole-rs"
+documentation = "https://github.com/amarquaye/blackhole-rs"
+keywords = ["filesystem", "watch", "delete", "cleanup", "daemon"]
+categories = ["command-line-utilities", "filesystem"]
+
+[[bin]]
+name = "blackhole"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+jiff = "0.2"
+notify = "8"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

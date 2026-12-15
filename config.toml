@@ -1,0 +1,35 @@
+# ============================================================================
+# blackhole configuration
+# ----------------------------------------------------------------------------
+# Anything that falls into a watched directory is permanently deleted.
+# Pass the full path of this file as the single CLI argument:
+#     blackhole /etc/blackhole/config.toml
+# ============================================================================
+
+# Event horizons: directories to watch. Every file and folder that appears
+# inside any of these (recursively) is permanently deleted. Paths may be
+# absolute or relative to the working directory. A filesystem/drive root
+# (e.g. "/" or "C:\") is rejected as a safety guard. Windows paths: use forward
+# slashes or escape backslashes, e.g. "C:/dropzone" or "C:\\dropzone".
+watch = ["/srv/dropzone", "/var/spool/incoming"]
+
+[deletion]
+# Swallow already-existing contents when blackhole starts, not just entries
+# that arrive afterwards. Default: true.
+initial_purge = true
+
+# Coalesce filesystem events for this many milliseconds before acting, so a
+# directory dropped in with many children is removed in one pass. Default: 250.
+debounce_ms = 250
+
+[logging]
+# Directory for log files. Created automatically if it does not exist.
+# A new file "blackhole.log" is rotated daily (dated suffix) inside it.
+# Every line is stamped with an RFC 3339 timestamp in UTC.
+directory = "/var/log/blackhole"
+
+# Mirror logs to the console (stderr) in addition to the file. Default: true.
+console = true
+
+# Verbosity: "error" | "warn" | "info" | "debug" | "trace". Default: "info".
+level = "info"
